@@ -76,7 +76,7 @@
     .end annotation
 
     .line 2
-    const-string p0, "night"
+    const-string p0, "reduce_brightness"
 
     const-string v0, "papermode"
 
