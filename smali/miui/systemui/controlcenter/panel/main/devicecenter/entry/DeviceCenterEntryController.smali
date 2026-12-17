@@ -1,6 +1,7 @@
 .class public final Lmiui/systemui/controlcenter/panel/main/devicecenter/entry/DeviceCenterEntryController;
 .super Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelListItem$Controller;
 .source "SourceFile"
+.implements Lmiui/systemui/controlcenter/panel/main/recyclerview/MovableTile;
 
 # interfaces
 .implements Lmiui/systemui/controlcenter/panel/main/MainPanelContent;
@@ -918,7 +919,7 @@
 
     sget-object v0, Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;->EDIT:Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;
 
-    if-eq p1, v0, :cond_1
+
 
     iget-object p1, p0, Lmiui/systemui/controlcenter/panel/main/devicecenter/entry/DeviceCenterEntryController;->superSaveModeController:Lcom/android/systemui/plugins/miui/settings/SuperSaveModeController;
 

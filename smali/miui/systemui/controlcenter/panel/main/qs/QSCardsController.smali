@@ -735,7 +735,7 @@
 
     sget-object p1, Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;->EDIT:Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;
 
-    if-eq p0, p1, :cond_0
+
 
     const/4 p0, 0x1
 

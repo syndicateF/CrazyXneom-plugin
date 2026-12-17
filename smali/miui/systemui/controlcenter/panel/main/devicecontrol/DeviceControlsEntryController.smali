@@ -1,6 +1,7 @@
 .class public final Lmiui/systemui/controlcenter/panel/main/devicecontrol/DeviceControlsEntryController;
 .super Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelListItem$Controller;
 .source "SourceFile"
+.implements Lmiui/systemui/controlcenter/panel/main/recyclerview/MovableTile;
 
 # interfaces
 .implements Lmiui/systemui/controlcenter/panel/main/MainPanelContent;

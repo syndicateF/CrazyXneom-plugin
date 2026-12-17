@@ -338,13 +338,13 @@
     iput-object p1, p0, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelAdapter;->contentMap:Ljava/util/LinkedHashMap;
 
     .line 23
-    new-instance p1, Landroidx/recyclerview/widget/GridLayoutManager;
+    new-instance p1, Lmiui/systemui/controlcenter/panel/main/recyclerview/CellGridLayoutManager;
 
     iget-object p2, p0, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelAdapter;->context:Landroid/content/Context;
 
     iget p3, p0, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelAdapter;->span:I
 
-    invoke-direct {p1, p2, p3}, Landroidx/recyclerview/widget/GridLayoutManager;-><init>(Landroid/content/Context;I)V
+    invoke-direct {p1, p2, p3}, Lmiui/systemui/controlcenter/panel/main/recyclerview/CellGridLayoutManager;-><init>(Landroid/content/Context;I)V
 
     .line 24
     new-instance p2, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelAdapter$layoutManager$1$1;
@@ -605,6 +605,10 @@
     :cond_2
     iput-object v0, p0, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelAdapter;->contentMap:Ljava/util/LinkedHashMap;
 
+    iget-object v1, p0, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelAdapter;->context:Landroid/content/Context;
+
+    invoke-static {v0, v1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->apply(Ljava/util/Map;Landroid/content/Context;)V
+
     return-void
 .end method
 
@@ -623,7 +627,7 @@
 
     iget p0, p0, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelAdapter;->span:I
 
-    invoke-virtual {v0, p1, p0}, Landroidx/recyclerview/widget/GridLayoutManager$SpanSizeLookup;->getSpanGroupIndex(II)I
+    invoke-static {v0, p1, p0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/CellGridLayoutManager;->rowOf(Landroidx/recyclerview/widget/GridLayoutManager$SpanSizeLookup;II)I
 
     move-result p0
 
@@ -653,7 +657,7 @@
 
     const/4 v2, 0x4
 
-    invoke-virtual {v0, v1, v2}, Landroidx/recyclerview/widget/GridLayoutManager$SpanSizeLookup;->getSpanGroupIndex(II)I
+    invoke-static {v0, v1, v2}, Lmiui/systemui/controlcenter/panel/main/recyclerview/CellGridLayoutManager;->rowOf(Landroidx/recyclerview/widget/GridLayoutManager$SpanSizeLookup;II)I
 
     move-result v0
 
@@ -1797,6 +1801,8 @@
 
     .line 19
     :cond_a
+    invoke-static {p1, p2}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->onBind(Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelItemViewHolder;Ljava/lang/Object;)V
+
     invoke-virtual {p1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelItemViewHolder;->getOwner()Lmiui/systemui/controlcenter/panel/main/MainPanelContent;
 
     move-result-object p0

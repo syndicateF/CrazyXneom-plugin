@@ -1,6 +1,7 @@
 .class public final Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;
 .super Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelListItem$Base;
 .source "SourceFile"
+.implements Lmiui/systemui/controlcenter/panel/main/recyclerview/MovableTile;
 
 
 # annotations
@@ -469,12 +470,13 @@
     :cond_0
     iget-boolean v1, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->isCard:Z
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_card
 
     iget-boolean v1, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->added:Z
 
     if-eqz v1, :cond_1
 
+    :cond_card
     iget-object p0, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->mode:Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;
 
     sget-object v1, Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;->NORMAL:Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;

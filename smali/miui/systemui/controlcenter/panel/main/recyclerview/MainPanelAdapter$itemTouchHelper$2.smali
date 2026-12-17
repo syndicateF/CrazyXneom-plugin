@@ -170,6 +170,21 @@
     :cond_3
     iget-object p3, p0, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelAdapter$itemTouchHelper$2;->this$0:Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelAdapter;
 
+    invoke-virtual {p2}, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelItemViewHolder;->getItem$miui_controlcenter_release()Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelListItem;
+
+    move-result-object v1
+
+    invoke-static {p3, v1, v0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->onMove(Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelAdapter;Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_tile
+
+    return v1
+
+    :cond_tile
+    iget-object p3, p0, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelAdapter$itemTouchHelper$2;->this$0:Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelAdapter;
+
     invoke-static {p3}, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelAdapter;->access$getQsListController$p(Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelAdapter;)Lmiui/systemui/controlcenter/panel/main/qs/QSListController;
 
     move-result-object p3

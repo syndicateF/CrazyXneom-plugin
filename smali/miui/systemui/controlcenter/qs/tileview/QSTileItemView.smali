@@ -468,7 +468,13 @@
 
     sget-object v1, Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;->EDIT:Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;
 
-    if-eq v0, v1, :cond_0
+    if-ne v0, v1, :cond_text_mode
+
+    iget-boolean v0, p0, Lmiui/systemui/controlcenter/qs/tileview/QSTileItemView;->added:Z
+
+    if-eqz v0, :cond_0
+
+    :cond_text_mode
 
     iget-object v0, p0, Lmiui/systemui/controlcenter/qs/tileview/QSTileItemView;->textMode:Lmiui/systemui/controlcenter/panel/main/qs/QSListController$TextMode;
 
@@ -2289,11 +2295,20 @@
 .end method
 
 .method public updateAdded(ZZ)V
-    .locals 0
+    .locals 1
 
     invoke-direct {p0, p1}, Lmiui/systemui/controlcenter/qs/tileview/QSTileItemView;->setAdded(Z)V
 
     invoke-direct {p0}, Lmiui/systemui/controlcenter/qs/tileview/QSTileItemView;->updateAccessibilityClickOperation()V
+
+    invoke-direct {p0}, Lmiui/systemui/controlcenter/qs/tileview/QSTileItemView;->changeExpand()V
+
+    invoke-direct {p0}, Lmiui/systemui/controlcenter/qs/tileview/QSTileItemView;->getShowLabel()Z
+
+    move-result v0
+
+    invoke-direct {p0, v0, p2}, Lmiui/systemui/controlcenter/qs/tileview/QSTileItemView;->showLabel(ZZ)V
+
 
     return-void
 .end method

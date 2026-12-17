@@ -2569,6 +2569,8 @@
 
     invoke-direct {p0}, Lmiui/systemui/controlcenter/panel/main/media/MediaPlayerController$MediaPlayerViewHolder;->updateRadius()V
 
+    invoke-static/range {p0 .. p0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->fit(Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelItemViewHolder;)V
+
     return-void
 .end method
 

@@ -1,6 +1,7 @@
 .class public final Lmiui/systemui/controlcenter/panel/main/media/MediaPlayerController;
 .super Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelListItem$Controller;
 .source "SourceFile"
+.implements Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;
 
 # interfaces
 .implements Lmiui/systemui/controlcenter/panel/main/MainPanelContent;
@@ -97,7 +98,7 @@
     .end annotation
 .end field
 
-.field private final spanSize:I
+.field private spanSize:I
 
 .field private final superSaveModeController:Lcom/android/systemui/plugins/miui/settings/SuperSaveModeController;
 
@@ -435,7 +436,7 @@
 
     sget-object p1, Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;->EDIT:Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;
 
-    if-eq p0, p1, :cond_0
+
 
     const/4 p0, 0x1
 
@@ -724,4 +725,47 @@
     invoke-interface {p0, p1}, Lmiui/systemui/controlcenter/media/MediaPlayerAdapter;->setListening(Z)V
 
     return-void
+.end method
+
+.method public setSpanSize(I)V
+    .locals 0
+
+    iput p1, p0, Lmiui/systemui/controlcenter/panel/main/media/MediaPlayerController;->spanSize:I
+
+    return-void
+.end method
+
+# ukuran media: 2x2 (default) <-> 4x2
+.method public nextSpanSize()I
+    .locals 1
+
+    iget p0, p0, Lmiui/systemui/controlcenter/panel/main/media/MediaPlayerController;->spanSize:I
+
+    const/4 v0, 0x2
+
+    if-ne p0, v0, :cond_0
+
+    const/4 v0, 0x4
+
+    :cond_0
+    return v0
+.end method
+
+.method public fillsCell()Z
+    .locals 1
+
+    iget p0, p0, Lmiui/systemui/controlcenter/panel/main/media/MediaPlayerController;->spanSize:I
+
+    const/4 v0, 0x2
+
+    if-le p0, v0, :cond_0
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return p0
 .end method

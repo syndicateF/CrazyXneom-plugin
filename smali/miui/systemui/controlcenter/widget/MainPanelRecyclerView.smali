@@ -418,11 +418,27 @@
     :cond_0
     invoke-virtual {v0, p1}, Lmiui/systemui/controlcenter/windowview/GestureDispatcher$GestureHelper;->onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
 
+    invoke-static {p0, p1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileEdit;->startResize(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/MotionEvent;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_super
+
+    return v0
+
+    :cond_super
     invoke-super {p0, p1}, Landroidx/recyclerview/widget/SpringRecyclerView;->onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
 
-    move-result p0
+    move-result v0
 
-    return p0
+    if-nez v0, :cond_done
+
+    invoke-static {p0, p1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileEdit;->blocksTouch(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/MotionEvent;)Z
+
+    move-result v0
+
+    :cond_done
+    return v0
 
     :cond_1
     invoke-super {p0, p1}, Landroidx/recyclerview/widget/SpringRecyclerView;->onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
@@ -843,4 +859,31 @@
 
     :goto_2
     return v1
+.end method
+
+.method public onTouchEvent(Landroid/view/MotionEvent;)Z
+    .locals 1
+
+    invoke-static {p0, p1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileEdit;->onTouch(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/MotionEvent;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    invoke-super {p0, p1}, Landroidx/recyclerview/widget/SpringRecyclerView;->onTouchEvent(Landroid/view/MotionEvent;)Z
+
+    move-result v0
+
+    :cond_0
+    return v0
+.end method
+
+.method public dispatchDraw(Landroid/graphics/Canvas;)V
+    .locals 0
+
+    invoke-super {p0, p1}, Landroidx/recyclerview/widget/SpringRecyclerView;->dispatchDraw(Landroid/graphics/Canvas;)V
+
+    invoke-static {p0, p1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileEdit;->drawHandles(Landroidx/recyclerview/widget/RecyclerView;Landroid/graphics/Canvas;)V
+
+    return-void
 .end method

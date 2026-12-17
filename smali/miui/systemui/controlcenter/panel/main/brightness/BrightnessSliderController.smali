@@ -1,6 +1,7 @@
 .class public final Lmiui/systemui/controlcenter/panel/main/brightness/BrightnessSliderController;
 .super Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelListItem$Controller;
 .source "SourceFile"
+.implements Lmiui/systemui/controlcenter/panel/main/recyclerview/MovableTile;
 
 # interfaces
 .implements Lmiui/systemui/controlcenter/panel/main/MainPanelContent;
@@ -1151,7 +1152,7 @@
 
     sget-object p1, Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;->EDIT:Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;
 
-    if-eq p0, p1, :cond_0
+
 
     const/4 p0, 0x1
 
