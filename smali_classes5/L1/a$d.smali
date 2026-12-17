@@ -1,0 +1,95 @@
+.class public final LL1/a$d;
+.super Lkotlin/jvm/internal/p;
+.source "SourceFile"
+
+# interfaces
+.implements LZ0/a;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = LL1/a;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+
+# static fields
+.field public static final a:LL1/a$d;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, LL1/a$d;
+
+    invoke-direct {v0}, LL1/a$d;-><init>()V
+
+    sput-object v0, LL1/a$d;->a:LL1/a$d;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/p;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public bridge synthetic invoke()Ljava/lang/Object;
+    .locals 0
+
+    .line 1
+    invoke-virtual {p0}, LL1/a$d;->invoke()Ljava/lang/reflect/Method;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final invoke()Ljava/lang/reflect/Method;
+    .locals 3
+
+    const/4 p0, 0x0
+
+    .line 2
+    :try_start_0
+    const-string v0, "miui.util.MiuiMultiDisplayTypeInfo"
+
+    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    const-string v1, "isFoldDeviceInside"
+
+    invoke-virtual {v0, v1, p0}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v0
+
+    .line 3
+    const-string v1, "EventsUtils"
+
+    const-string v2, "get isFoldDeviceInside method failed."
+
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :goto_0
+    return-object p0
+.end method

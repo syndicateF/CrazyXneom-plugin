@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector android:drawable="@drawable/$ic_brightness_slider_animate_icon__0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <target android:name="_R_G_L_0_G_D_0_P_0_G_0_T_0" android:animation="@drawable/$ic_brightness_slider_animate_icon__1" />
+    <target android:name="_R_G_L_0_G_D_0_P_0" android:animation="@drawable/$ic_brightness_slider_animate_icon__3" />
+    <target android:name="_R_G_L_0_G_D_0_P_1_G_0_T_0" android:animation="@drawable/$ic_brightness_slider_animate_icon__5" />
+    <target android:name="_R_G_L_0_G_D_0_P_1" android:animation="@drawable/$ic_brightness_slider_animate_icon__7" />
+    <target android:name="_R_G_L_0_G_D_0_P_2_G_0_T_0" android:animation="@drawable/$ic_brightness_slider_animate_icon__9" />
+    <target android:name="_R_G_L_0_G_D_0_P_2" android:animation="@drawable/$ic_brightness_slider_animate_icon__11" />
+    <target android:name="_R_G_L_0_G_D_0_P_3_G_0_T_0" android:animation="@drawable/$ic_brightness_slider_animate_icon__13" />
+    <target android:name="_R_G_L_0_G_D_0_P_3" android:animation="@drawable/$ic_brightness_slider_animate_icon__15" />
+    <target android:name="_R_G_L_0_G_D_0_P_4_G_0_T_0" android:animation="@drawable/$ic_brightness_slider_animate_icon__17" />
+    <target android:name="_R_G_L_0_G_D_0_P_4" android:animation="@drawable/$ic_brightness_slider_animate_icon__19" />
+    <target android:name="_R_G_L_0_G_D_0_P_5_G_0_T_0" android:animation="@drawable/$ic_brightness_slider_animate_icon__21" />
+    <target android:name="_R_G_L_0_G_D_0_P_5" android:animation="@drawable/$ic_brightness_slider_animate_icon__23" />
+    <target android:name="_R_G_L_0_G_D_0_P_6_G_0_T_0" android:animation="@drawable/$ic_brightness_slider_animate_icon__25" />
+    <target android:name="_R_G_L_0_G_D_0_P_6" android:animation="@drawable/$ic_brightness_slider_animate_icon__27" />
+    <target android:name="_R_G_L_0_G_D_0_P_7_G_0_T_0" android:animation="@drawable/$ic_brightness_slider_animate_icon__29" />
+    <target android:name="_R_G_L_0_G_D_0_P_7" android:animation="@drawable/$ic_brightness_slider_animate_icon__31" />
+    <target android:name="_R_G_L_0_G_D_0_P_8_G_0_T_0" android:animation="@drawable/$ic_brightness_slider_animate_icon__33" />
+    <target android:name="_R_G_L_0_G_D_0_P_8" android:animation="@drawable/$ic_brightness_slider_animate_icon__35" />
+    <target android:name="time_group" android:animation="@drawable/$ic_brightness_slider_animate_icon__37" />
+</animated-vector>

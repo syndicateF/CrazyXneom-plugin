@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="control_center_align_end_style_padding_right">23.0dp</dimen>
+    <dimen name="control_center_detail_max_height">500.0dp</dimen>
+    <dimen name="control_center_expand_thresh">200.0px</dimen>
+    <dimen name="control_center_panel_width">325.0dp</dimen>
+    <dimen name="control_center_status_bar_padding_top">51.26999dp</dimen>
+    <dimen name="device_controls_item_width">155.0dp</dimen>
+    <dimen name="device_controls_panel_land_width">675.0dp</dimen>
+    <dimen name="device_controls_panel_width">338.35938dp</dimen>
+    <dimen name="expanded_notification_header_bottom">9.449982dp</dimen>
+    <dimen name="header_qs_message_reference_height">57.0dp</dimen>
+    <dimen name="main_panel_header_height">141.0dp</dimen>
+    <dimen name="main_panel_header_top_padding">47.639984dp</dimen>
+    <dimen name="miplay_detail_content_width">324.0dp</dimen>
+    <dimen name="new_header_height">125.0dp</dimen>
+</resources>

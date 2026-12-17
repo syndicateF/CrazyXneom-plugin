@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:background="@drawable/dynamic_island_share_background" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="70.0dp" android:layoutDirection="locale"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center_vertical" android:id="@id/share_icon" android:layout_width="46.0dp" android:layout_height="46.0dp" android:layout_marginStart="12.0dp" />
+    <LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10.0dp" android:layout_marginEnd="18.0dp">
+        <TextView android:ellipsize="end" android:id="@id/share_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/isLand_drag_card_text_view_max_width" android:maxLines="1" style="@style/IslandShareTitleStyle" />
+        <TextView android:ellipsize="end" android:id="@id/share_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/isLand_drag_card_text_view_max_width" android:maxLines="1" style="@style/IslandShareContentStyle" />
+    </LinearLayout>
+</LinearLayout>

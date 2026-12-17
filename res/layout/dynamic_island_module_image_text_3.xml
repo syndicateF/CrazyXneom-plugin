@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="wrap_content" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="start" android:layout_gravity="start|center" android:orientation="horizontal" android:id="@id/island_container_module_image_text_3" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="match_parent">
+        <include android:id="@id/island_container_module_icon" layout="@layout/dynamic_island_module_icon_1" />
+        <miuix.colorful.texteffect.TimerTextEffectView android:gravity="start|center" android:layout_gravity="center_vertical" android:id="@id/island_title" android:layout_width="wrap_content" android:layout_height="19.0dp" style="@style/IslandTitleStyle" />
+    </LinearLayout>
+    <View android:layout_gravity="end|center" android:id="@id/island_text_shade" android:background="@drawable/dynamic_island_shade" android:visibility="gone" android:layout_width="17.5dp" android:layout_height="match_parent" />
+</FrameLayout>

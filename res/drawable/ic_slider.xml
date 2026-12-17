@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#59ffffff" android:fillAlpha="1.0" />
+    <size android:height="940.0px" android:width="200.0px" />
+    <corners android:radius="@dimen/mask_size_big" />
+</shape>

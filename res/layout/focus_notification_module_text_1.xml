@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/focus_container_module_text_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/focus_notification_view_content_container" />
+    <include layout="@layout/focus_notification_view_title_container" />
+</LinearLayout>

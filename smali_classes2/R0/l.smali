@@ -1,0 +1,60 @@
+.class public abstract LR0/l;
+.super LR0/d;
+.source "SourceFile"
+
+# interfaces
+.implements Lkotlin/jvm/internal/k;
+
+
+# instance fields
+.field private final arity:I
+
+
+# direct methods
+.method public constructor <init>(ILP0/d;)V
+    .locals 0
+
+    invoke-direct {p0, p2}, LR0/d;-><init>(LP0/d;)V
+
+    iput p1, p0, LR0/l;->arity:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public getArity()I
+    .locals 0
+
+    iget p0, p0, LR0/l;->arity:I
+
+    return p0
+.end method
+
+.method public toString()Ljava/lang/String;
+    .locals 1
+
+    invoke-virtual {p0}, LR0/a;->getCompletion()LP0/d;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0
+
+    invoke-static {p0}, Lkotlin/jvm/internal/A;->f(Lkotlin/jvm/internal/k;)Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v0, "renderLambdaToString(...)"
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/o;->f(Ljava/lang/Object;Ljava/lang/String;)V
+
+    goto :goto_0
+
+    :cond_0
+    invoke-super {p0}, LR0/a;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    :goto_0
+    return-object p0
+.end method

@@ -1,0 +1,137 @@
+.class public abstract Lq/a;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lq/a$a;
+    }
+.end annotation
+
+
+# direct methods
+.method public static a(Landroid/content/Context;Landroid/os/UserHandle;)Lq/a$a;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-static {p0, v0, p1}, Lq/a;->b(Landroid/content/Context;Ljava/lang/String;Landroid/os/UserHandle;)Lq/a$a;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static b(Landroid/content/Context;Ljava/lang/String;Landroid/os/UserHandle;)Lq/a$a;
+    .locals 4
+
+    const/4 v0, 0x0
+
+    if-nez p2, :cond_0
+
+    return-object v0
+
+    :cond_0
+    const-string v1, "device_policy"
+
+    invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/app/admin/DevicePolicyManager;
+
+    if-nez v1, :cond_1
+
+    return-object v0
+
+    :cond_1
+    :try_start_0
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v2
+
+    const/4 v3, 0x0
+
+    invoke-virtual {p0, v2, v3, p2}, Landroid/content/Context;->createPackageContextAsUser(Ljava/lang/String;ILandroid/os/UserHandle;)Landroid/content/Context;
+
+    move-result-object p0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    const-class v2, Landroid/app/admin/DevicePolicyManager;
+
+    invoke-virtual {p0, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/app/admin/DevicePolicyManager;
+
+    invoke-virtual {p0}, Landroid/app/admin/DevicePolicyManager;->getProfileOwner()Landroid/content/ComponentName;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_2
+
+    new-instance v0, Lq/a$a;
+
+    invoke-direct {v0, p0, p1, p2}, Lq/a$a;-><init>(Landroid/content/ComponentName;Ljava/lang/String;Landroid/os/UserHandle;)V
+
+    return-object v0
+
+    :cond_2
+    invoke-virtual {v1}, Landroid/app/admin/DevicePolicyManager;->getDeviceOwnerUser()Landroid/os/UserHandle;
+
+    move-result-object p0
+
+    invoke-static {p0, p2}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_3
+
+    invoke-virtual {v1}, Landroid/app/admin/DevicePolicyManager;->getDeviceOwnerComponentOnAnyUser()Landroid/content/ComponentName;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_3
+
+    new-instance v0, Lq/a$a;
+
+    invoke-direct {v0, p0, p1, p2}, Lq/a$a;-><init>(Landroid/content/ComponentName;Ljava/lang/String;Landroid/os/UserHandle;)V
+
+    :catch_0
+    :cond_3
+    return-object v0
+.end method
+
+.method public static c(Landroid/content/Context;Lq/a$a;)Landroid/content/Intent;
+    .locals 2
+
+    new-instance p0, Landroid/content/Intent;
+
+    const-string v0, "android.settings.SHOW_ADMIN_SUPPORT_DETAILS"
+
+    invoke-direct {p0, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    if-eqz p1, :cond_1
+
+    iget-object v0, p1, Lq/a$a;->a:Landroid/content/ComponentName;
+
+    if-eqz v0, :cond_0
+
+    const-string v1, "android.app.extra.DEVICE_ADMIN"
+
+    invoke-virtual {p0, v1, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
+
+    :cond_0
+    const-string v0, "android.intent.extra.USER"
+
+    iget-object p1, p1, Lq/a$a;->c:Landroid/os/UserHandle;
+
+    invoke-virtual {p0, v0, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
+
+    :cond_1
+    return-object p0
+.end method

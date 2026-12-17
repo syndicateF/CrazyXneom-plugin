@@ -1,0 +1,64 @@
+.class public final Landroidx/media/R$id;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/media/R;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "id"
+.end annotation
+
+
+# static fields
+.field public static final action0:I = 0x7f0a0035
+
+.field public static final action_divider:I = 0x7f0a0050
+
+.field public static final cancel_action:I = 0x7f0a00c2
+
+.field public static final chronometer:I = 0x7f0a00d4
+
+.field public static final end_padder:I = 0x7f0a0163
+
+.field public static final icon:I = 0x7f0a020d
+
+.field public static final info:I = 0x7f0a021d
+
+.field public static final line1:I = 0x7f0a0258
+
+.field public static final line3:I = 0x7f0a0259
+
+.field public static final media_actions:I = 0x7f0a028f
+
+.field public static final media_controller_compat_view_tag:I = 0x7f0a0292
+
+.field public static final notification_main_column:I = 0x7f0a034c
+
+.field public static final notification_main_column_container:I = 0x7f0a034d
+
+.field public static final right_side:I = 0x7f0a03c5
+
+.field public static final status_bar_latest_event_content:I = 0x7f0a0441
+
+.field public static final text:I = 0x7f0a0466
+
+.field public static final text2:I = 0x7f0a0467
+
+.field public static final time:I = 0x7f0a0480
+
+.field public static final title:I = 0x7f0a0489
+
+
+# direct methods
+.method private constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

@@ -1,0 +1,253 @@
+.class public Lmiuix/responsive/map/ResponsiveStateManager;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# static fields
+.field private static mapState:Ljava/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/ConcurrentHashMap<",
+            "Ljava/lang/Integer;",
+            "Lmiuix/responsive/map/ResponsiveState;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static volatile sInstance:Lmiuix/responsive/map/ResponsiveStateManager;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    sput-object v0, Lmiuix/responsive/map/ResponsiveStateManager;->mapState:Ljava/util/concurrent/ConcurrentHashMap;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static getInstance()Lmiuix/responsive/map/ResponsiveStateManager;
+    .locals 2
+
+    sget-object v0, Lmiuix/responsive/map/ResponsiveStateManager;->sInstance:Lmiuix/responsive/map/ResponsiveStateManager;
+
+    if-nez v0, :cond_1
+
+    const-class v0, Lmiuix/responsive/map/ResponsiveStateManager;
+
+    monitor-enter v0
+
+    :try_start_0
+    sget-object v1, Lmiuix/responsive/map/ResponsiveStateManager;->sInstance:Lmiuix/responsive/map/ResponsiveStateManager;
+
+    if-nez v1, :cond_0
+
+    new-instance v1, Lmiuix/responsive/map/ResponsiveStateManager;
+
+    invoke-direct {v1}, Lmiuix/responsive/map/ResponsiveStateManager;-><init>()V
+
+    sput-object v1, Lmiuix/responsive/map/ResponsiveStateManager;->sInstance:Lmiuix/responsive/map/ResponsiveStateManager;
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v1
+
+    goto :goto_1
+
+    :cond_0
+    :goto_0
+    monitor-exit v0
+
+    goto :goto_2
+
+    :goto_1
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw v1
+
+    :cond_1
+    :goto_2
+    sget-object v0, Lmiuix/responsive/map/ResponsiveStateManager;->sInstance:Lmiuix/responsive/map/ResponsiveStateManager;
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public getResponsiveState(Landroid/content/Context;)Lmiuix/responsive/map/ResponsiveState;
+    .locals 1
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+
+    if-nez p1, :cond_0
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :cond_0
+    invoke-virtual {p1}, Ljava/lang/Object;->hashCode()I
+
+    move-result p0
+
+    sget-object p1, Lmiuix/responsive/map/ResponsiveStateManager;->mapState:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lmiuix/responsive/map/ResponsiveState;
+
+    if-nez p1, :cond_1
+
+    new-instance p1, Lmiuix/responsive/map/ResponsiveState;
+
+    invoke-direct {p1}, Lmiuix/responsive/map/ResponsiveState;-><init>()V
+
+    sget-object v0, Lmiuix/responsive/map/ResponsiveStateManager;->mapState:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0, p1}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_1
+    return-object p1
+.end method
+
+.method public getScreenMode(Landroid/content/Context;)I
+    .locals 1
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    if-nez p1, :cond_0
+
+    const/16 p0, 0x1007
+
+    return p0
+
+    :cond_0
+    invoke-virtual {p1}, Ljava/lang/Object;->hashCode()I
+
+    move-result p0
+
+    sget-object p1, Lmiuix/responsive/map/ResponsiveStateManager;->mapState:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lmiuix/responsive/map/ResponsiveState;
+
+    if-nez p1, :cond_1
+
+    new-instance p1, Lmiuix/responsive/map/ResponsiveState;
+
+    invoke-direct {p1}, Lmiuix/responsive/map/ResponsiveState;-><init>()V
+
+    sget-object v0, Lmiuix/responsive/map/ResponsiveStateManager;->mapState:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0, p1}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_1
+    invoke-virtual {p1}, Lmiuix/responsive/map/ResponsiveState;->getScreenMode()I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public recordState(Landroid/content/Context;Lmiuix/responsive/map/ResponsiveState$WindowInfoWrapper;)Lmiuix/responsive/map/ResponsiveState;
+    .locals 1
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+
+    if-eqz p1, :cond_1
+
+    invoke-virtual {p1}, Ljava/lang/Object;->hashCode()I
+
+    move-result p0
+
+    sget-object p1, Lmiuix/responsive/map/ResponsiveStateManager;->mapState:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lmiuix/responsive/map/ResponsiveState;
+
+    if-nez p1, :cond_0
+
+    new-instance p1, Lmiuix/responsive/map/ResponsiveState;
+
+    invoke-direct {p1}, Lmiuix/responsive/map/ResponsiveState;-><init>()V
+
+    sget-object v0, Lmiuix/responsive/map/ResponsiveStateManager;->mapState:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0, p1}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_0
+    invoke-virtual {p1, p2}, Lmiuix/responsive/map/ResponsiveState;->updateFromWindowInfoWrapper(Lmiuix/responsive/map/ResponsiveState$WindowInfoWrapper;)V
+
+    return-object p1
+
+    :cond_1
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public remove(Landroid/content/Context;)V
+    .locals 0
+
+    sget-object p0, Lmiuix/responsive/map/ResponsiveStateManager;->mapState:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p1}, Ljava/lang/Object;->hashCode()I
+
+    move-result p1
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    return-void
+.end method

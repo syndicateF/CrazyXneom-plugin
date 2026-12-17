@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set android:ordering="together"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <objectAnimator android:interpolator="@drawable/$ic_media_prev__2" android:duration="50" android:startOffset="0" android:propertyName="translateXY" android:pathData="M 0,0C -2,0 0,0 0,0" android:propertyXName="translateX" android:propertyYName="translateY" />
+    <objectAnimator android:interpolator="@drawable/$ic_media_prev__3" android:duration="183" android:startOffset="50" android:propertyName="translateXY" android:pathData="M 0,0C -2,0 -12,0 -12,0" android:propertyXName="translateX" android:propertyYName="translateY" />
+    <objectAnimator android:interpolator="@drawable/$ic_media_prev__4" android:duration="417" android:startOffset="233" android:propertyName="translateXY" android:pathData="M -12,0C -12,0 -2,0 0,0" android:propertyXName="translateX" android:propertyYName="translateY" />
+</set>

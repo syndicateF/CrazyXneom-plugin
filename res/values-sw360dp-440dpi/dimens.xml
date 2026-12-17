@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="window_card_by_radius">32.0dp</dimen>
+    <dimen name="window_card_ml_device_icon_margin_start">-3.0dp</dimen>
+    <dimen name="window_card_ml_device_icon_width">70.0dp</dimen>
+    <dimen name="window_card_ml_device_name_margin_left_right">68.0dp</dimen>
+    <dimen name="window_card_ml_device_name_text_size">16.0sp</dimen>
+    <dimen name="window_card_ml_find_null_margin_bottom">63.0dp</dimen>
+    <dimen name="window_card_ml_find_null_margin_top">98.0dp</dimen>
+    <dimen name="window_card_ml_find_null_text_size">13.0sp</dimen>
+    <dimen name="window_card_ml_find_progress_margin_bottom">25.5dp</dimen>
+    <dimen name="window_card_ml_find_progress_margin_top">101.5dp</dimen>
+    <dimen name="window_card_ml_find_progress_size">28.0dp</dimen>
+    <dimen name="window_card_ml_status_fl_padding">16.0dp</dimen>
+    <dimen name="window_card_ml_status_fl_width">328.0dp</dimen>
+    <dimen name="window_card_ml_title_height">70.0dp</dimen>
+</resources>

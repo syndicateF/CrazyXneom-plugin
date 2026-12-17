@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="17.449982sp" android:textColor="@color/wireless_charging_color" android:id="@id/wireless_charging_message" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="40.0dp" android:layout_marginEnd="40.0dp" style="?android:textAppearanceMedium" />
+        <TextView android:textSize="13.819977sp" android:textColor="@color/wireless_charging_sub_color" android:id="@id/wireless_charging_sub_message" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13.339996dp" android:text="@string/wireless_charging_tips_sub_message" android:layout_marginStart="40.0dp" android:layout_marginEnd="40.0dp" />
+        <androidx.appcompat.widget.AppCompatCheckBox android:textSize="16.72998sp" android:textColor="@color/wireless_charging_color" android:id="@id/checkbox" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="13.339996dp" android:text="@string/wireless_charging_tips_disable" android:drawablePadding="6.669983dp" android:layout_marginStart="40.0dp" android:layout_marginEnd="40.0dp" style="?dialogCheckBoxStyle" />
+    </LinearLayout>
+</ScrollView>
