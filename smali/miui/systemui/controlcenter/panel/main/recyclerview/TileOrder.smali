@@ -4,12 +4,38 @@
 
 
 # static fields
+.field private static final BASE:Ljava/util/WeakHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/WeakHashMap",
+            "<",
+            "Landroid/view/View;",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private static final SETTING:Ljava/lang/String; = "cc_tile_order"
 
 .field private static final SPANS:Ljava/lang/String; = "cc_tile_span"
 
 
 # direct methods
+.method static constructor <clinit>()V
+    .registers 1
+
+    .prologue
+    .line 67
+    new-instance v0, Ljava/util/WeakHashMap;
+
+    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
+
+    sput-object v0, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->BASE:Ljava/util/WeakHashMap;
+
+    return-void
+.end method
+
 .method public constructor <init>()V
     .registers 1
 
@@ -30,6 +56,41 @@
     move-result-object v0
 
     return-object v0
+.end method
+
+.method public static allows(Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;I)Z
+    .registers 7
+
+    .prologue
+    const/4 v0, 0x0
+
+    .line 78
+    invoke-interface {p0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;->sizes()[I
+
+    move-result-object v2
+
+    array-length v3, v2
+
+    move v1, v0
+
+    :goto_7
+    if-ge v1, v3, :cond_e
+
+    aget v4, v2, v1
+
+    if-ne v4, p1, :cond_f
+
+    const/4 v0, 0x1
+
+    .line 79
+    :cond_e
+    return v0
+
+    .line 78
+    :cond_f
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_7
 .end method
 
 .method public static apply(Ljava/util/Map;Landroid/content/Context;)V
@@ -53,7 +114,7 @@
     move-result-object v5
 
     .line 23
-    invoke-static {v5, p1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->restoreSpans(Ljava/util/List;Landroid/content/Context;)V
+    invoke-static {p0, p1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->restoreSpans(Ljava/util/Map;Landroid/content/Context;)V
 
     .line 24
     invoke-static {p1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->load(Landroid/content/Context;)Ljava/util/ArrayList;
@@ -168,50 +229,91 @@
     .line 60
     instance-of v1, v0, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;
 
-    if-nez v1, :cond_9
+    if-eqz v1, :cond_f
 
-    .line 65
+    check-cast v0, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;
+
+    iget-object v1, p0, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelItemViewHolder;->itemView:Landroid/view/View;
+
+    invoke-interface {v0, v1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;->fitView(Landroid/view/View;)V
+
+    .line 61
+    :cond_f
+    return-void
+.end method
+
+.method public static fitRows(Landroid/view/View;I)V
+    .registers 6
+
+    .prologue
+    .line 70
+    invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    .line 71
+    if-nez v0, :cond_9
+
+    .line 76
     :cond_8
     :goto_8
     return-void
 
-    .line 61
+    .line 72
     :cond_9
-    iget-object v1, p0, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelItemViewHolder;->itemView:Landroid/view/View;
+    sget-object v1, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->BASE:Ljava/util/WeakHashMap;
 
-    invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    invoke-virtual {v1, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
-    .line 62
-    if-eqz v1, :cond_8
+    check-cast v1, Ljava/lang/Integer;
 
-    .line 63
-    check-cast v0, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;
+    .line 73
+    if-nez v1, :cond_1e
 
-    invoke-interface {v0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;->fillsCell()Z
+    iget v1, v0, Landroid/view/ViewGroup$MarginLayoutParams;->height:I
 
-    move-result v0
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    if-eqz v0, :cond_22
+    move-result-object v1
 
-    const/4 v0, -0x1
+    sget-object v2, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->BASE:Ljava/util/WeakHashMap;
 
-    :goto_1a
-    iput v0, v1, Landroid/view/ViewGroup$LayoutParams;->width:I
+    invoke-virtual {v2, p0, v1}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 64
-    iget-object v0, p0, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelItemViewHolder;->itemView:Landroid/view/View;
+    .line 74
+    :cond_1e
+    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    move-result v1
+
+    mul-int/2addr v1, p1
+
+    iget v2, v0, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+
+    iget v3, v0, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
+
+    add-int/2addr v2, v3
+
+    add-int/lit8 v3, p1, -0x1
+
+    mul-int/2addr v2, v3
+
+    add-int/2addr v1, v2
+
+    .line 75
+    iget v2, v0, Landroid/view/ViewGroup$MarginLayoutParams;->height:I
+
+    if-eq v2, v1, :cond_8
+
+    iput v1, v0, Landroid/view/ViewGroup$MarginLayoutParams;->height:I
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     goto :goto_8
-
-    .line 63
-    :cond_22
-    iget v0, v1, Landroid/view/ViewGroup$LayoutParams;->height:I
-
-    goto :goto_1a
 .end method
 
 .method private static key(Ljava/lang/Object;)Ljava/lang/String;
@@ -331,7 +433,7 @@
     .registers 3
 
     .prologue
-    .line 92
+    .line 115
     instance-of v0, p1, Lmiui/systemui/controlcenter/panel/main/recyclerview/MovableTile;
 
     if-eqz v0, :cond_c
@@ -344,11 +446,11 @@
 
     invoke-virtual {p0, v0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelItemViewHolder;->setDraggable(Z)V
 
-    .line 93
+    .line 116
     :cond_c
     invoke-static {p0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->fit(Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelItemViewHolder;)V
 
-    .line 94
+    .line 117
     return-void
 .end method
 
@@ -555,93 +657,243 @@
     goto/16 :goto_9
 .end method
 
-.method private static restoreSpans(Ljava/util/List;Landroid/content/Context;)V
-    .registers 9
+.method public static recordSpans(ZZI)[I
+    .registers 5
+
+    .prologue
+    .line 64
+    if-eqz p0, :cond_9
+
+    const/4 v0, 0x2
+
+    new-array v0, v0, [I
+
+    fill-array-data v0, :array_1a
+
+    .line 65
+    :goto_8
+    return-object v0
+
+    :cond_9
+    if-eqz p1, :cond_12
+
+    const/4 v0, 0x3
+
+    new-array v0, v0, [I
+
+    fill-array-data v0, :array_22
+
+    goto :goto_8
+
+    :cond_12
+    const/4 v0, 0x1
+
+    new-array v0, v0, [I
+
+    const/4 v1, 0x0
+
+    aput p2, v0, v1
+
+    goto :goto_8
+
+    .line 64
+    nop
+
+    :array_1a
+    .array-data 4
+        0x15
+        0x16
+    .end array-data
+
+    .line 65
+    :array_22
+    .array-data 4
+        0xb
+        0x15
+        0x16
+    .end array-data
+.end method
+
+.method private static restoreSpans(Ljava/util/Map;Landroid/content/Context;)V
+    .registers 10
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
-            "Ljava/util/List",
-            "<",
-            "Ljava/lang/Object;",
-            ">;",
+            "Ljava/util/Map",
+            "<**>;",
             "Landroid/content/Context;",
             ")V"
         }
     .end annotation
 
     .prologue
-    .line 83
+    .line 98
     invoke-static {p1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->spans(Landroid/content/Context;)Ljava/util/HashMap;
-
-    move-result-object v3
-
-    .line 84
-    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v4
 
-    :cond_8
-    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+    .line 99
+    const/4 v0, 0x0
 
-    move-result v0
-
-    if-eqz v0, :cond_3c
-
-    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v0
-
-    .line 85
-    instance-of v1, v0, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;
-
-    if-eqz v1, :cond_8
-
-    .line 86
-    check-cast v0, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;
-
-    .line 87
-    invoke-static {v0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->key(Ljava/lang/Object;)Ljava/lang/String;
+    .line 100
+    invoke-interface {p0}, Ljava/util/Map;->keySet()Ljava/util/Set;
 
     move-result-object v1
 
-    invoke-virtual {v3, v1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    move v3, v0
+
+    :goto_e
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_29
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    const-string v2, "QSCardsController"
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    or-int/2addr v0, v3
+
+    move v3, v0
+
+    goto :goto_e
+
+    .line 101
+    :cond_29
+    invoke-interface {p0}, Ljava/util/Map;->values()Ljava/util/Collection;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object v5
+
+    :cond_31
+    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_8b
+
+    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v6
+
+    :cond_41
+    :goto_41
+    invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_31
+
+    invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    .line 102
+    instance-of v0, v1, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;
+
+    if-eqz v0, :cond_41
+
+    move-object v0, v1
+
+    .line 103
+    check-cast v0, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;
+
+    .line 104
+    instance-of v2, v1, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;
+
+    if-eqz v2, :cond_6d
+
+    move-object v2, v1
+
+    .line 105
+    check-cast v2, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;
+
+    .line 107
+    invoke-virtual {v2}, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->getAdded()Z
+
+    move-result v7
+
+    if-nez v7, :cond_6b
+
+    invoke-virtual {v2}, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->isBornCard()Z
+
+    move-result v2
+
+    if-nez v2, :cond_6b
+
+    const/16 v1, 0xb
+
+    invoke-interface {v0, v1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;->setSize(I)V
+
+    goto :goto_41
+
+    .line 108
+    :cond_6b
+    if-eqz v3, :cond_41
+
+    .line 110
+    :cond_6d
+    invoke-static {v1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->key(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v4, v1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Ljava/lang/Integer;
 
-    .line 88
-    const/4 v2, 0x0
-
-    :goto_23
-    if-eqz v1, :cond_8
-
-    const/4 v5, 0x4
-
-    if-ge v2, v5, :cond_8
-
-    invoke-interface {v0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;->getSpanSize()I
-
-    move-result v5
+    .line 111
+    if-eqz v1, :cond_41
 
     invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
 
-    move-result v6
+    move-result v2
 
-    if-eq v5, v6, :cond_8
+    invoke-static {v0, v2}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->allows(Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;I)Z
 
-    invoke-interface {v0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;->nextSpanSize()I
+    move-result v2
 
-    move-result v5
+    if-eqz v2, :cond_41
 
-    invoke-interface {v0, v5}, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;->setSpanSize(I)V
+    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
 
-    add-int/lit8 v2, v2, 0x1
+    move-result v1
 
-    goto :goto_23
+    invoke-interface {v0, v1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;->setSize(I)V
 
-    .line 90
-    :cond_3c
+    goto :goto_41
+
+    .line 113
+    :cond_8b
     return-void
 .end method
 
@@ -736,17 +988,17 @@
     .registers 7
 
     .prologue
-    .line 76
+    .line 91
     invoke-static {p1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->spans(Landroid/content/Context;)Ljava/util/HashMap;
 
     move-result-object v0
 
-    .line 77
+    .line 92
     invoke-static {p0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->key(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-interface {p0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;->getSpanSize()I
+    invoke-interface {p0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;->getSize()I
 
     move-result v2
 
@@ -756,12 +1008,12 @@
 
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 78
+    .line 93
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 79
+    .line 94
     invoke-virtual {v0}, Ljava/util/HashMap;->entrySet()Ljava/util/Set;
 
     move-result-object v0
@@ -819,7 +1071,7 @@
 
     goto :goto_20
 
-    .line 80
+    .line 95
     :cond_50
     invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
@@ -833,7 +1085,7 @@
 
     invoke-static {v0, v1, v2}, Landroid/provider/Settings$Secure;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
 
-    .line 81
+    .line 96
     return-void
 .end method
 
@@ -855,12 +1107,12 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 67
+    .line 82
     new-instance v2, Ljava/util/HashMap;
 
     invoke-direct {v2}, Ljava/util/HashMap;-><init>()V
 
-    .line 68
+    .line 83
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v0
@@ -871,7 +1123,7 @@
 
     move-result-object v0
 
-    .line 69
+    .line 84
     if-eqz v0, :cond_3e
 
     const/16 v3, 0xa
@@ -893,14 +1145,14 @@
 
     aget-object v5, v3, v0
 
-    .line 70
+    .line 85
     const/16 v6, 0x3d
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->lastIndexOf(I)I
 
     move-result v6
 
-    .line 71
+    .line 86
     if-lez v6, :cond_3b
 
     invoke-virtual {v5, v1, v6}, Ljava/lang/String;->substring(II)Ljava/lang/String;
@@ -919,13 +1171,13 @@
 
     invoke-virtual {v2, v7, v5}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 69
+    .line 84
     :cond_3b
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1e
 
-    .line 73
+    .line 88
     :cond_3e
     return-object v2
 .end method

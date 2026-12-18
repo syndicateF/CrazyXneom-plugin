@@ -592,7 +592,34 @@
 .end method
 
 .method private final updateBackground(Z)V
-    .locals 1
+    .locals 4
+
+    iget-object v0, p0, Lmiui/systemui/controlcenter/qs/tileview/QSCardItemView;->state:Lcom/android/systemui/plugins/qs/QSTile$State;
+
+    if-eqz v0, :cond_no_state
+
+    iget v0, v0, Lcom/android/systemui/plugins/qs/QSTile$State;->state:I
+
+    invoke-virtual {p0}, Landroid/widget/LinearLayout;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    sget v2, Lmiui/systemui/controlcenter/R$color;->qs_card_enabled_color:I
+
+    invoke-virtual {v1, v2}, Landroid/content/Context;->getColor(I)I
+
+    move-result v2
+
+    sget v3, Lmiui/systemui/controlcenter/R$color;->ic_device_center_item_background_color:I
+
+    invoke-virtual {v1, v3}, Landroid/content/Context;->getColor(I)I
+
+    move-result v3
+
+    invoke-static {p0, v0, v2, v3}, Lmiui/systemui/controlcenter/panel/main/recyclerview/CardFace;->circle(Landroid/view/View;III)V
+
+    :cond_no_state
+
 
     invoke-direct {p0}, Lmiui/systemui/controlcenter/qs/tileview/QSCardItemView;->getBackgroundBlendEnabled()Z
 
@@ -677,6 +704,10 @@
     if-eqz v0, :cond_7
 
     iget v0, v0, Lcom/android/systemui/plugins/qs/QSTile$State;->state:I
+
+    invoke-static {p0, v0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/CardFace;->surfaceState(Landroid/view/View;I)I
+
+    move-result v0
 
     const/4 v1, 0x1
 
@@ -893,6 +924,10 @@
     if-eqz v0, :cond_4
 
     iget v0, v0, Lcom/android/systemui/plugins/qs/QSTile$State;->state:I
+
+    invoke-static {p0, v0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/CardFace;->surfaceState(Landroid/view/View;I)I
+
+    move-result v0
 
     if-nez v0, :cond_0
 
@@ -1821,6 +1856,8 @@
 
     if-nez p1, :cond_0
 
+    invoke-direct/range {p0 .. p0}, Lmiui/systemui/controlcenter/qs/tileview/QSCardItemView;->applyFace()V
+
     return-void
 
     :cond_0
@@ -2248,6 +2285,8 @@
 
     invoke-direct {p0, p3}, Lmiui/systemui/controlcenter/qs/tileview/QSCardItemView;->updateBackground(Z)V
 
+    invoke-direct/range {p0 .. p0}, Lmiui/systemui/controlcenter/qs/tileview/QSCardItemView;->applyFace()V
+
     return-void
 .end method
 
@@ -2274,5 +2313,65 @@
 
     invoke-virtual {p0, v0}, Landroid/widget/TextView;->setTextAppearance(I)V
 
+    return-void
+.end method
+
+.method private applyFace()V
+    .locals 2
+
+    invoke-virtual {p0}, Landroid/widget/LinearLayout;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    sget v1, Lmiui/systemui/controlcenter/R$color;->qs_card_primary_text_disabled_color:I
+
+    invoke-virtual {v0, v1}, Landroid/content/Context;->getColor(I)I
+
+    move-result v1
+
+    invoke-static {p0, v1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/CardFace;->labels(Landroid/view/View;I)V
+
+    return-void
+.end method
+
+# dipanggil setelah ukuran berubah: susun ulang isi, lalu gambar ulang state
+.method public setTall(Z)V
+    .locals 4
+
+    invoke-virtual {p0}, Landroid/widget/LinearLayout;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    sget v1, Lmiui/systemui/controlcenter/R$dimen;->qs_tile_item_icon_size:I
+
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    move-result v0
+
+    sget v2, Lmiui/systemui/controlcenter/R$dimen;->qs_tile_item_icon_inner_size:I
+
+    invoke-virtual {p0}, Landroid/widget/LinearLayout;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    move-result v2
+
+    invoke-static {p0, p1, v0, v2}, Lmiui/systemui/controlcenter/panel/main/recyclerview/CardFace;->arrange(Landroid/view/View;ZII)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lmiui/systemui/controlcenter/qs/tileview/QSCardItemView;->state:Lcom/android/systemui/plugins/qs/QSTile$State;
+
+    if-eqz v0, :cond_0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1, v1}, Lmiui/systemui/controlcenter/qs/tileview/QSCardItemView;->updateState(Lcom/android/systemui/plugins/qs/QSTile$State;ZZ)V
+
+    :cond_0
     return-void
 .end method

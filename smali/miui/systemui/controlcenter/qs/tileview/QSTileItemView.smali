@@ -464,39 +464,30 @@
 .method private final getShowLabel()Z
     .locals 2
 
+    # title di bawah ikon hanya untuk daftar tile yang belum di-add
     iget-object v0, p0, Lmiui/systemui/controlcenter/qs/tileview/QSTileItemView;->mode:Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;
 
     sget-object v1, Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;->EDIT:Lmiui/systemui/controlcenter/panel/main/MainPanelController$Mode;
 
-    if-ne v0, v1, :cond_text_mode
+    if-ne v0, v1, :cond_hidden
 
     iget-boolean v0, p0, Lmiui/systemui/controlcenter/qs/tileview/QSTileItemView;->added:Z
 
-    if-eqz v0, :cond_0
+    if-nez v0, :cond_hidden
 
-    :cond_text_mode
+    iget-object v0, p0, Lmiui/systemui/controlcenter/qs/tileview/QSTileItemView;->style:Lmiui/systemui/controlcenter/panel/main/MainPanelController$Style;
 
-    iget-object v0, p0, Lmiui/systemui/controlcenter/qs/tileview/QSTileItemView;->textMode:Lmiui/systemui/controlcenter/panel/main/qs/QSListController$TextMode;
+    sget-object v1, Lmiui/systemui/controlcenter/panel/main/MainPanelController$Style;->COMPACT:Lmiui/systemui/controlcenter/panel/main/MainPanelController$Style;
 
-    sget-object v1, Lmiui/systemui/controlcenter/panel/main/qs/QSListController$TextMode;->TEXT:Lmiui/systemui/controlcenter/panel/main/qs/QSListController$TextMode;
-
-    if-ne v0, v1, :cond_1
-
-    :cond_0
-    iget-object p0, p0, Lmiui/systemui/controlcenter/qs/tileview/QSTileItemView;->style:Lmiui/systemui/controlcenter/panel/main/MainPanelController$Style;
-
-    sget-object v0, Lmiui/systemui/controlcenter/panel/main/MainPanelController$Style;->COMPACT:Lmiui/systemui/controlcenter/panel/main/MainPanelController$Style;
-
-    if-eq p0, v0, :cond_1
+    if-eq v0, v1, :cond_hidden
 
     const/4 p0, 0x1
 
-    goto :goto_0
+    return p0
 
-    :cond_1
+    :cond_hidden
     const/4 p0, 0x0
 
-    :goto_0
     return p0
 .end method
 

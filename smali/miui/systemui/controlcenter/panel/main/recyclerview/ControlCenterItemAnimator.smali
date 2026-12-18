@@ -106,6 +106,20 @@
 .method public animateAdd(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)Z
     .locals 2
 
+    invoke-static {p1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileEdit;->skipsChange(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_animate_animateAdd
+
+    invoke-virtual {p0, p1}, Landroidx/recyclerview/widget/SimpleItemAnimator;->dispatchAddFinished(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_animate_animateAdd
+
     const-string v0, "holder"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o;->g(Ljava/lang/Object;Ljava/lang/String;)V
@@ -197,6 +211,28 @@
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o;->g(Ljava/lang/Object;Ljava/lang/String;)V
 
+    invoke-static {p2}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileEdit;->skipsChange(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_animate
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p0, p1, v0}, Landroidx/recyclerview/widget/SimpleItemAnimator;->dispatchChangeFinished(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;Z)V
+
+    if-eq p1, p2, :cond_skipped
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, p2, v0}, Landroidx/recyclerview/widget/SimpleItemAnimator;->dispatchChangeFinished(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;Z)V
+
+    :cond_skipped
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_animate
     instance-of v0, p1, Lmiui/systemui/controlcenter/panel/main/recyclerview/ControlCenterViewHolder;
 
     const/4 v1, 0x1
@@ -377,29 +413,6 @@
     :cond_1
     iget v1, p0, Lmiui/systemui/controlcenter/panel/main/recyclerview/ControlCenterItemAnimator;->editModeNotAddTilesTransY:F
 
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v3, "animateMove: "
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
-
-    const-string v0, " "
-
-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v1, "ControlCenterItemAnimator"
-
-    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     move-object v2, p1
 
@@ -436,6 +449,20 @@
 
 .method public animateRemove(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)Z
     .locals 2
+
+    invoke-static {p1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileEdit;->skipsChange(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_animate_animateRemove
+
+    invoke-virtual {p0, p1}, Landroidx/recyclerview/widget/SimpleItemAnimator;->dispatchRemoveFinished(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_animate_animateRemove
 
     const-string v0, "holder"
 

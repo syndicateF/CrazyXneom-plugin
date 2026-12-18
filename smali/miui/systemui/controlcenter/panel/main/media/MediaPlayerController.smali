@@ -727,45 +727,88 @@
     return-void
 .end method
 
-.method public setSpanSize(I)V
+
+
+
+
+
+
+
+
+# panel media berukuran tetap: persegi di lebar 2, mengisi cell kalau lebih lebar
+.method public fitView(Landroid/view/View;)V
+    .locals 3
+
+    invoke-virtual {p1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
+    iget v1, p0, Lmiui/systemui/controlcenter/panel/main/media/MediaPlayerController;->spanSize:I
+
+    const/4 v2, 0x2
+
+    if-le v1, v2, :cond_0
+
+    const/4 v1, -0x1
+
+    goto :goto_0
+
+    :cond_0
+    iget v1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    :goto_0
+    iput v1, v0, Landroid/view/ViewGroup$LayoutParams;->width:I
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_1
+    return-void
+.end method
+
+.method public getSize()I
     .locals 0
+
+    iget p0, p0, Lmiui/systemui/controlcenter/panel/main/media/MediaPlayerController;->spanSize:I
+
+    mul-int/lit8 p0, p0, 0xa
+
+    add-int/lit8 p0, p0, 0x2
+
+    return p0
+.end method
+
+.method public setSize(I)V
+    .locals 0
+
+    div-int/lit8 p1, p1, 0xa
 
     iput p1, p0, Lmiui/systemui/controlcenter/panel/main/media/MediaPlayerController;->spanSize:I
 
     return-void
 .end method
 
-# ukuran media: 2x2 (default) <-> 4x2
-.method public nextSpanSize()I
+.method public sizes()[I
     .locals 1
-
-    iget p0, p0, Lmiui/systemui/controlcenter/panel/main/media/MediaPlayerController;->spanSize:I
 
     const/4 v0, 0x2
 
-    if-ne p0, v0, :cond_0
+    new-array v0, v0, [I
 
-    const/4 v0, 0x4
+    fill-array-data v0, :sizes
 
-    :cond_0
-    return v0
+    return-object v0
+
+    :sizes
+    .array-data 4
+        0x16
+        0x2a
+    .end array-data
 .end method
 
-.method public fillsCell()Z
-    .locals 1
+.method public visibleView(Landroid/view/View;)Landroid/view/View;
+    .locals 0
 
-    iget p0, p0, Lmiui/systemui/controlcenter/panel/main/media/MediaPlayerController;->spanSize:I
-
-    const/4 v0, 0x2
-
-    if-le p0, v0, :cond_0
-
-    const/4 p0, 0x1
-
-    return p0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    return p0
+    return-object p1
 .end method

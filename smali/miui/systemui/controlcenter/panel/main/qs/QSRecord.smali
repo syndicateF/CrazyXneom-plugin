@@ -1,7 +1,7 @@
 .class public final Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;
 .super Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelListItem$Base;
 .source "SourceFile"
-.implements Lmiui/systemui/controlcenter/panel/main/recyclerview/MovableTile;
+.implements Lmiui/systemui/controlcenter/panel/main/recyclerview/ResizableTile;
 
 
 # annotations
@@ -100,7 +100,9 @@
     .end annotation
 .end field
 
-.field private final spanSize:I
+.field private spanSize:I
+
+.field private rows:I
 
 .field private final spec:Ljava/lang/String;
 
@@ -112,7 +114,6 @@
 
 .field private tilesDelegate:Lmiui/systemui/controlcenter/panel/secondary/detail/DetailPanelTilesDelegate;
 
-.field private final type:I
 
 .field private final uiHandler:Lmiui/systemui/controlcenter/panel/main/qs/QSRecord$uiHandler$1;
 
@@ -273,7 +274,6 @@
 
     .line 20
     :goto_0
-    iput p3, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->type:I
 
     if-eqz p2, :cond_1
 
@@ -468,7 +468,9 @@
     goto :goto_1
 
     :cond_0
-    iget-boolean v1, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->isCard:Z
+    invoke-virtual {p0}, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->isCard()Z
+
+    move-result v1
 
     if-nez v1, :cond_card
 
@@ -781,19 +783,39 @@
 .end method
 
 .method public getType()I
-    .locals 0
+    .locals 1
 
-    iget p0, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->type:I
+    invoke-virtual {p0}, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->isCard()Z
 
-    return p0
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    const/16 v0, 0x8e1
+
+    return v0
+
+    :cond_0
+    const/16 v0, 0x2105
+
+    return v0
 .end method
 
 .method public final isCard()Z
-    .locals 0
+    .locals 1
 
-    iget-boolean p0, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->isCard:Z
+    iget p0, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->spanSize:I
 
-    return p0
+    const/4 v0, 0x1
+
+    if-le p0, v0, :cond_0
+
+    return v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return v0
 .end method
 
 .method public onBindViewHolder()V
@@ -1230,4 +1252,127 @@
     invoke-direct {p0}, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->updateDraggable()V
 
     return-void
+.end method
+
+
+
+
+
+
+
+.method public final isBornCard()Z
+    .locals 0
+
+    iget-boolean p0, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->isCard:Z
+
+    return p0
+.end method
+
+.method public getSize()I
+    .locals 2
+
+    iget v0, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->rows:I
+
+    if-nez v0, :cond_0
+
+    const/4 v0, 0x1
+
+    :cond_0
+    iget v1, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->spanSize:I
+
+    mul-int/lit8 v1, v1, 0xa
+
+    add-int/2addr v1, v0
+
+    return v1
+.end method
+
+.method public setSize(I)V
+    .locals 1
+
+    div-int/lit8 v0, p1, 0xa
+
+    iput v0, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->spanSize:I
+
+    rem-int/lit8 v0, p1, 0xa
+
+    iput v0, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->rows:I
+
+    return-void
+.end method
+
+.method public sizes()[I
+    .locals 3
+
+    iget-boolean v0, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->isCard:Z
+
+    iget-boolean v1, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->added:Z
+
+    invoke-virtual {p0}, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->getSize()I
+
+    move-result v2
+
+    invoke-static {v0, v1, v2}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->recordSpans(ZZI)[I
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+# tinggi hanya diatur untuk tampilan card; tile 1x1 memakai tinggi bawaannya
+.method public fitView(Landroid/view/View;)V
+    .locals 1
+
+    invoke-virtual {p0}, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->isCard()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {p0}, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->getSize()I
+
+    move-result v0
+
+    rem-int/lit8 v0, v0, 0xa
+
+    invoke-static {p1, v0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->fitRows(Landroid/view/View;I)V
+
+    instance-of v0, p1, Lmiui/systemui/controlcenter/qs/tileview/QSCardItemView;
+
+    if-eqz v0, :cond_0
+
+    check-cast p1, Lmiui/systemui/controlcenter/qs/tileview/QSCardItemView;
+
+    invoke-virtual {p0}, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->getSize()I
+
+    move-result v0
+
+    rem-int/lit8 v0, v0, 0xa
+
+    add-int/lit8 v0, v0, -0x1
+
+    invoke-virtual {p1, v0}, Lmiui/systemui/controlcenter/qs/tileview/QSCardItemView;->setTall(Z)V
+
+    :cond_0
+    return-void
+.end method
+
+# background yang terlihat pada tile 1x1 hanyalah icon frame
+.method public visibleView(Landroid/view/View;)Landroid/view/View;
+    .locals 1
+
+    instance-of v0, p1, Lmiui/systemui/controlcenter/qs/tileview/QSTileItemView;
+
+    if-eqz v0, :cond_0
+
+    check-cast p1, Lmiui/systemui/controlcenter/qs/tileview/QSTileItemView;
+
+    invoke-virtual {p1}, Lmiui/systemui/controlcenter/qs/tileview/QSTileItemView;->getBinding()Lmiui/systemui/controlcenter/databinding/QsTileItemViewBinding;
+
+    move-result-object p1
+
+    iget-object p1, p1, Lmiui/systemui/controlcenter/databinding/QsTileItemViewBinding;->iconFrame:Lmiui/systemui/widget/FrameLayout;
+
+    :cond_0
+    return-object p1
 .end method
