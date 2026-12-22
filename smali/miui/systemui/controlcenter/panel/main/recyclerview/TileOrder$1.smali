@@ -67,6 +67,19 @@
 
     if-gez v0, :cond_f
 
+    const-string v0, "ConnectivityItem"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_max
+
+    const/4 v0, -0x1
+
+    return v0
+
+    :cond_max
     const v0, 0x7fffffff
 
     :cond_f
@@ -88,7 +101,9 @@
 
     move-result v1
 
-    sub-int/2addr v0, v1
+    invoke-static {v0, v1}, Ljava/lang/Integer;->compare(II)I
+
+    move-result v0
 
     return v0
 .end method

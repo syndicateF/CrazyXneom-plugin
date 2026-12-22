@@ -138,7 +138,7 @@
     <dimen name="notification_stack_scroller_bg_radius">9.599976dp</dimen>
     <dimen name="panel_content_corner_radius">9.599976dp</dimen>
     <dimen name="panel_content_margin">10.471985dp</dimen>
-    <dimen name="qs_card_item_height">57.19998dp</dimen>
+    <dimen name="qs_card_item_height">@dimen/control_center_universal_1_row_size</dimen>
     <dimen name="qs_card_item_icon_margin_start">-0.8000001dp</dimen>
     <dimen name="qs_card_item_label_container_margin_end">13.599976dp</dimen>
     <dimen name="qs_card_item_label_container_margin_start">-8.799988dp</dimen>

@@ -984,6 +984,7 @@
     :sswitch_data_0
     .sparse-switch
         0x8e1 -> :sswitch_3
+        0x8e2 -> :sswitch_3
         0xd14 -> :sswitch_3
         0x20ce -> :sswitch_2
         0x2105 -> :sswitch_1

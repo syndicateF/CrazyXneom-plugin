@@ -40,6 +40,8 @@
 # instance fields
 .field private added:Z
 
+# true = record milik grid utama: selama added, selalu dirender sebagai card (semua ukuran)
+
 .field private final callback$delegate:LL0/d;
 
 .field private final clickAction:Lkotlin/jvm/functions/Function1;
@@ -801,18 +803,36 @@
     return v0
 .end method
 
-.method public final isCard()Z
+.method public final onMarkClick(Landroid/view/View;)V
     .locals 1
 
-    iget p0, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->spanSize:I
+    iget-object v0, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->markClickAction:Lkotlin/jvm/functions/Function1;
 
+    invoke-interface {v0, p1}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+
+    return-void
+.end method
+
+
+.method public final isCard()Z
+    .locals 2
+
+    iget-boolean v0, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->added:Z
+
+    if-nez v0, :cond_true
+
+    iget v0, p0, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->spanSize:I
+
+    const/4 v1, 0x1
+
+    if-le v0, v1, :cond_false
+
+    :cond_true
     const/4 v0, 0x1
-
-    if-le p0, v0, :cond_0
 
     return v0
 
-    :cond_0
+    :cond_false
     const/4 v0, 0x0
 
     return v0
@@ -1321,25 +1341,11 @@
 
 # tinggi hanya diatur untuk tampilan card; tile 1x1 memakai tinggi bawaannya
 .method public fitView(Landroid/view/View;)V
-    .locals 1
-
-    invoke-virtual {p0}, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->isCard()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    invoke-virtual {p0}, Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;->getSize()I
-
-    move-result v0
-
-    rem-int/lit8 v0, v0, 0xa
-
-    invoke-static {p1, v0}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->fitRows(Landroid/view/View;I)V
+    .locals 3
 
     instance-of v0, p1, Lmiui/systemui/controlcenter/qs/tileview/QSCardItemView;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_done
 
     check-cast p1, Lmiui/systemui/controlcenter/qs/tileview/QSCardItemView;
 
@@ -1347,13 +1353,11 @@
 
     move-result v0
 
-    rem-int/lit8 v0, v0, 0xa
+    rem-int/lit8 v1, v0, 0xa
 
-    add-int/lit8 v0, v0, -0x1
+    invoke-static {p1, v1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileOrder;->fitRows(Landroid/view/View;I)V
 
-    invoke-virtual {p1, v0}, Lmiui/systemui/controlcenter/qs/tileview/QSCardItemView;->setTall(Z)V
-
-    :cond_0
+    :cond_done
     return-void
 .end method
 

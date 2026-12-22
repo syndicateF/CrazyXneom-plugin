@@ -86,5 +86,11 @@
 
     invoke-virtual {v0, p0}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
 
+    invoke-static {}, Lmiui/systemui/controlcenter/panel/main/connect/ClusterSpecs;->list()Ljava/util/ArrayList;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+
     return-object v0
 .end method

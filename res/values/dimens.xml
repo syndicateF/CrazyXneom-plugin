@@ -2002,7 +2002,7 @@
     <dimen name="preferences_detail_width">300.0dp</dimen>
     <dimen name="preferences_header_width">384.0dp</dimen>
     <dimen name="progress_size">20.0dp</dimen>
-    <dimen name="qs_card_item_height">71.5dp</dimen>
+    <dimen name="qs_card_item_height">@dimen/control_center_universal_1_row_size</dimen>
     <dimen name="qs_card_item_icon_margin_start">-1.0dp</dimen>
     <dimen name="qs_card_item_label_container_margin_end">17.0dp</dimen>
     <dimen name="qs_card_item_label_container_margin_start">-11.0dp</dimen>

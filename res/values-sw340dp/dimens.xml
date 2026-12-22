@@ -160,7 +160,7 @@
     <dimen name="panel_content_corner_radius">12.0dp</dimen>
     <dimen name="panel_content_margin">13.089996dp</dimen>
     <dimen name="point_margin_top">80.0dp</dimen>
-    <dimen name="qs_card_item_height">71.5dp</dimen>
+    <dimen name="qs_card_item_height">@dimen/control_center_universal_1_row_size</dimen>
     <dimen name="qs_card_item_icon_margin_start">-1.0dp</dimen>
     <dimen name="qs_card_item_label_container_margin_end">17.0dp</dimen>
     <dimen name="qs_card_item_label_container_margin_start">-11.0dp</dimen>
