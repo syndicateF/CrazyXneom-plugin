@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="120dp" android:height="120dp" android:viewportWidth="285" android:viewportHeight="162">
+    <group android:name="frame">
+        <group android:name="nudge" android:pivotX="142.5" android:pivotY="81">
+            <path android:name="s0" android:fillColor="#ffffff" android:pathData="M135.75 69.6086C143.75 74.2274 143.75 85.7744 135.75 90.3932L18 158.376C10 162.995 0 157.221 0 147.984V12.0179C0 2.7803 10 -2.99321 18 1.6256L135.75 69.6086Z" />
+            <path android:name="s1" android:fillColor="#ffffff" android:pathData="M278.75 71.6086C286.75 76.2274 286.75 87.7744 278.75 92.3932L161 160.376C153 164.995 143 159.221 143 149.984V14.0179C143 4.7803 153 -0.993205 161 3.6256L278.75 71.6086Z" />
+        </group>
+    </group>
+</vector>

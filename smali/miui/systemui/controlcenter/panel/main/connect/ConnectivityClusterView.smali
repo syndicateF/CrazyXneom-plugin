@@ -34,6 +34,17 @@
 
     invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
+    # glyph tombol kecil lebih besar dari proporsi tombol besar (iOS: glyph/lingkaran ~0.57 vs ~0.42 -> x1.3)
+    const/4 v3, 0x3
+
+    if-lt v0, v3, :cond_nogain
+
+    const v3, 0x3fa66666    # 1.3f
+
+    invoke-virtual {v2, v3}, Lmiui/systemui/controlcenter/panel/main/connect/ClusterButton;->setGlyphGain(F)V
+
+    :cond_nogain
+
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_loop
@@ -44,34 +55,27 @@
     return-void
 .end method
 
-.method private final gap()F
+# Satu unit ritme = sisi plate / 12 (rasio iOS terukur: padding = gap = 1, big = 4.5, gap kuadran = 0.5, kecil = 2). Tidak terikat margin grid.
+.method private final gap(FF)F
     .locals 2
 
-    invoke-virtual {p0}, Landroid/view/ViewGroup;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v0
-
-    sget v1, Lmiui/systemui/controlcenter/R$dimen;->control_center_universal_margin:I
-
-    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+    invoke-static {p1, p2}, Ljava/lang/Math;->min(FF)F
 
     move-result v0
 
-    int-to-float v0, v0
+    const/high16 v1, 0x41400000    # 12.0f
 
-    const/high16 v1, 0x40000000    # 2.0f
-
-    mul-float/2addr v0, v1
+    div-float/2addr v0, v1
 
     return v0
 .end method
 
 # diameter tombol besar
-# Geometri grid seragam (pola iOS). Fungsi murni dari (w, h, margin). Satu ritme: padding luar = gap antar lingkaran = gap() = 2m.
+# Geometri grid seragam (pola iOS). Fungsi murni dari (w, h). Satu ritme: padding luar = gap antar lingkaran = gap() = min(w,h)/12.
 .method private final big(FF)F
     .locals 4
 
-    invoke-direct {p0}, Lmiui/systemui/controlcenter/panel/main/connect/ConnectivityClusterView;->gap()F
+    invoke-direct {p0, p1, p2}, Lmiui/systemui/controlcenter/panel/main/connect/ConnectivityClusterView;->gap(FF)F
 
     move-result v0
 
@@ -111,7 +115,7 @@
 
     if-lt p1, v1, :cond_big
 
-    invoke-direct {p0}, Lmiui/systemui/controlcenter/panel/main/connect/ConnectivityClusterView;->gap()F
+    invoke-direct {p0, p2, p3}, Lmiui/systemui/controlcenter/panel/main/connect/ConnectivityClusterView;->gap(FF)F
 
     move-result v1
 
@@ -142,7 +146,7 @@
 
     move-result v0
 
-    invoke-direct {p0}, Lmiui/systemui/controlcenter/panel/main/connect/ConnectivityClusterView;->gap()F
+    invoke-direct {p0, p2, p3}, Lmiui/systemui/controlcenter/panel/main/connect/ConnectivityClusterView;->gap(FF)F
 
     move-result v1
 

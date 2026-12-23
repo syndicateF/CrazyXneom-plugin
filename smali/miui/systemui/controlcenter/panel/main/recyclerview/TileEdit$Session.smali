@@ -92,7 +92,17 @@
 
     sub-int/2addr v0, v1
 
-    div-int/lit8 v0, v0, 0x4
+    invoke-virtual {p1}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$LayoutManager;
+
+    move-result-object v1
+
+    check-cast v1, Landroidx/recyclerview/widget/GridLayoutManager;
+
+    invoke-virtual {v1}, Landroidx/recyclerview/widget/GridLayoutManager;->getSpanCount()I
+
+    move-result v1
+
+    div-int/2addr v0, v1
 
     iput v0, p0, Lmiui/systemui/controlcenter/panel/main/recyclerview/TileEdit$Session;->cellW:I
 

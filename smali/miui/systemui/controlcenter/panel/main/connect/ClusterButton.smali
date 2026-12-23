@@ -15,6 +15,8 @@
 
 .field private final icon:Lmiui/systemui/controlcenter/qs/tileview/QSCardItemIconView;
 
+.field private gain:F
+
 .field private state:Lcom/android/systemui/plugins/qs/QSTile$State;
 
 .field private touchAnimator:Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelItemViewHolder$TouchAnimator;
@@ -24,6 +26,10 @@
     .locals 6
 
     invoke-direct {p0, p1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    iput v0, p0, Lmiui/systemui/controlcenter/panel/main/connect/ClusterButton;->gain:F
 
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
@@ -227,6 +233,16 @@
     return-void
 .end method
 
+.method public final setGlyphGain(F)V
+    .locals 0
+
+    iput p1, p0, Lmiui/systemui/controlcenter/panel/main/connect/ClusterButton;->gain:F
+
+    invoke-virtual {p0}, Landroid/widget/FrameLayout;->requestLayout()V
+
+    return-void
+.end method
+
 .method protected onLayout(ZIIII)V
     .locals 4
 
@@ -261,6 +277,10 @@
     int-to-float v1, v1
 
     div-float/2addr v2, v1
+
+    iget v3, p0, Lmiui/systemui/controlcenter/panel/main/connect/ClusterButton;->gain:F
+
+    mul-float/2addr v2, v3
 
     invoke-virtual {v0, v2}, Landroid/view/View;->setScaleX(F)V
 

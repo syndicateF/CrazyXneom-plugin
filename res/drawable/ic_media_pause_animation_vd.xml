@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="120dp" android:height="120dp" android:viewportWidth="210" android:viewportHeight="240">
+    <group android:name="frame">
+        <group android:name="play_g" android:scaleX="1" android:scaleY="1" android:pivotX="105" android:pivotY="120">
+            <path android:name="play_0" android:fillColor="#ffffff" android:fillAlpha="1" android:pathData="M0 12C0 5.37259 5.37258 0 12 0H76.8889C83.5163 0 88.8889 5.37258 88.8889 12V228C88.8889 234.627 83.5163 240 76.8889 240H12C5.37258 240 0 234.627 0 228V12Z" />
+            <path android:name="play_1" android:fillColor="#ffffff" android:fillAlpha="1" android:pathData="M121.111 12C121.111 5.37259 126.484 0 133.111 0H198C204.627 0 210 5.37258 210 12V228C210 234.627 204.627 240 198 240H133.111C126.484 240 121.111 234.627 121.111 228V12Z" />
+        </group>
+        <group android:name="pause_g" android:scaleX="0.5" android:scaleY="0.5" android:pivotX="105" android:pivotY="120">
+            <path android:name="pause_0" android:fillColor="#ffffff" android:fillAlpha="0" android:pathData="M0 12C0 5.37259 5.37258 0 12 0H76.8889C83.5163 0 88.8889 5.37258 88.8889 12V228C88.8889 234.627 83.5163 240 76.8889 240H12C5.37258 240 0 234.627 0 228V12Z" />
+            <path android:name="pause_1" android:fillColor="#ffffff" android:fillAlpha="0" android:pathData="M121.111 12C121.111 5.37259 126.484 0 133.111 0H198C204.627 0 210 5.37258 210 12V228C210 234.627 204.627 240 198 240H133.111C126.484 240 121.111 234.627 121.111 228V12Z" />
+        </group>
+    </group>
+</vector>

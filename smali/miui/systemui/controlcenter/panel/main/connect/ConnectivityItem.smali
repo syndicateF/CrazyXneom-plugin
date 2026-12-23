@@ -18,7 +18,7 @@
 
     invoke-direct {p0, p1}, Lmiui/systemui/controlcenter/panel/main/recyclerview/MainPanelListItem$Base;-><init>(Landroidx/lifecycle/Lifecycle;)V
 
-    const/4 v0, 0x7
+    sget v0, Lmiui/systemui/controlcenter/panel/main/connect/ClusterSpecs;->SLOTS:I
 
     new-array v0, v0, [Lmiui/systemui/controlcenter/panel/main/qs/QSRecord;
 
@@ -219,7 +219,7 @@
     const/4 v1, 0x0
 
     :goto_loop
-    const/4 v2, 0x7
+    sget v2, Lmiui/systemui/controlcenter/panel/main/connect/ClusterSpecs;->SLOTS:I
 
     if-ge v1, v2, :cond_done
 

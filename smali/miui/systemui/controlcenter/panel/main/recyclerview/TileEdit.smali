@@ -12,9 +12,7 @@
 
 
 # static fields
-.field private static final HANDLE_HIT:F = 44.0f
 
-.field private static final SETTLE_MS:J = 0xfaL
 
 .field private static paint:Landroid/graphics/Paint;
 

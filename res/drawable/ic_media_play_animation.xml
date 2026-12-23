@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<animated-vector android:drawable="@drawable/$ic_media_play_animation__0"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
-    <target android:name="_R_G_L_1_G_D_0_P_0" android:animation="@drawable/$ic_media_play_animation__1" />
-    <target android:name="_R_G_L_1_G_D_0_P_0_G_0_T_0" android:animation="@drawable/$ic_media_play_animation__3" />
-    <target android:name="_R_G_L_1_G_D_0_P_1" android:animation="@drawable/$ic_media_play_animation__6" />
-    <target android:name="_R_G_L_1_G_D_0_P_1_G_0_T_0" android:animation="@drawable/$ic_media_play_animation__8" />
-    <target android:name="_R_G_L_0_G_D_0_P_0" android:animation="@drawable/$ic_media_play_animation__11" />
-    <target android:name="_R_G_L_0_G_D_0_P_0_G_0_T_0" android:animation="@drawable/$ic_media_play_animation__14" />
-    <target android:name="time_group" android:animation="@drawable/$ic_media_play_animation__19" />
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/ic_media_play_animation_vd">
+    <target android:name="pause_0" android:animation="@animator/ic_media_fade_out" />
+    <target android:name="pause_1" android:animation="@animator/ic_media_fade_out" />
+    <target android:name="pause_g" android:animation="@animator/ic_media_shrink" />
+    <target android:name="play_0" android:animation="@animator/ic_media_fade_in" />
+    <target android:name="play_1" android:animation="@animator/ic_media_fade_in" />
+    <target android:name="play_g" android:animation="@animator/ic_media_grow" />
 </animated-vector>
